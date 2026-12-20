@@ -193,7 +193,26 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  <h2>Troubleshooting: match the message you see</h2>
  <div class="scroll"><table class="stack">
   <thead><tr><th>Message you see</th><th>What to do</th></tr></thead>
-  <tbody id="rows"></tbody>
+  <tbody id="rows">
+<tr><td>“Open Priority Pulse inside Claude to link …” or “Open Priority Pulse inside Claude first.”</td><td>You opened the app outside Claude. Open the shared link inside Claude or the Claude desktop app.</td></tr>
+<tr><td>“… isn&#x27;t connected. Add it in claude.ai Settings, Connectors, then press Connect.”</td><td>Connect that account in Settings, Connectors (step 1), then press Connect in Priority Pulse.</td></tr>
+<tr><td>“… needs you to sign in again. Reconnect it in claude.ai Settings, Connectors.”</td><td>Your sign-in expired. Reconnect the connector in Settings, Connectors.</td></tr>
+<tr><td>“… is not allowed for this app yet. Press Connect and allow it.”</td><td>Press Connect and choose to allow it when Claude asks.</td></tr>
+<tr><td>“You have more than one … connector. Choose one when Claude asks.”</td><td>Pick your EPI work connector when Claude asks.</td></tr>
+<tr><td>“… is unavailable for your account.”</td><td>Your organisation&#x27;s settings block this connector. Ask the EPI Claude administrator.</td></tr>
+<tr><td>“… did not allow access to some items. They are skipped.”</td><td>Normal for some shared or external items. No action needed.</td></tr>
+<tr><td>“Couldn&#x27;t reach … just now.” or “… reported a problem.”</td><td>A temporary problem. Priority Pulse tries again at the next check-in. Press Check now to try sooner.</td></tr>
+<tr><td>“Claude sorting is not allowed for this app.” or “Claude sorting was not allowed.”</td><td>Press Connect next to Claude sorting and allow it when Claude asks.</td></tr>
+<tr><td>“Claude is busy. Sorting will continue at the next check-in.”</td><td>Wait. Sorting resumes on its own.</td></tr>
+<tr><td>“Could not send. You may need Contributor access to Priority Pulse.”</td><td>Ask the app owner to share Priority Pulse with you as a Contributor.</td></tr>
+<tr><td>“The Claude Bridge folder is not set up in your OneDrive.”</td><td>Follow the bridge set-up guide on the EPI Project Platform site (step 5).</td></tr>
+<tr><td>“No answer from the bridge after 12 minutes. Its Power Automate flow may be off.”</td><td>Open Power Automate and check that your Claude Bridge flow is turned on.</td></tr>
+<tr><td>“Could not find your To Do Tasks list.”</td><td>Open Microsoft To Do once so your Tasks list exists, then press Fetch now.</td></tr>
+<tr><td>“The Planner task was created but no one is assigned.”</td><td>The teammate is probably not a member of the Team Tasks plan&#x27;s team. Ask them to join it.</td></tr>
+<tr><td>“Notifications are blocked.” or “The menu bar icon is blocked.”</td><td>Press Manage permissions in Check-in settings and allow them.</td></tr>
+<tr><td>“Could not ask just now. Try again with the window in front.”</td><td>Click the Priority Pulse window to bring it to the front, then try again.</td></tr>
+<tr><td>“Install is not offered in this view.”</td><td>Open the link in the Claude desktop app on Mac or Windows (step 3).</td></tr>
+</tbody>
  </table></div>
 </div></section>
 </main>
@@ -202,31 +221,5 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  Priority Pulse is built and maintained by the Entrepreneurial Planning Institute (the EPI), <a href="https://the-epi.org">the-epi.org</a>. For access or help, contact the app owner.
 </div></footer>
 
-<script>
-{
-const R=[
-["\u201cOpen Priority Pulse inside Claude to link \u2026\u201d or \u201cOpen Priority Pulse inside Claude first.\u201d","You opened the app outside Claude. Open the shared link inside Claude or the Claude desktop app."],
-["\u201c\u2026 isn't connected. Add it in claude.ai Settings, Connectors, then press Connect.\u201d","Connect that account in Settings, Connectors (step 1), then press Connect in Priority Pulse."],
-["\u201c\u2026 needs you to sign in again. Reconnect it in claude.ai Settings, Connectors.\u201d","Your sign-in expired. Reconnect the connector in Settings, Connectors."],
-["\u201c\u2026 is not allowed for this app yet. Press Connect and allow it.\u201d","Press Connect and choose to allow it when Claude asks."],
-["\u201cYou have more than one \u2026 connector. Choose one when Claude asks.\u201d","Pick your EPI work connector when Claude asks."],
-["\u201c\u2026 is unavailable for your account.\u201d","Your organisation's settings block this connector. Ask the EPI Claude administrator."],
-["\u201c\u2026 did not allow access to some items. They are skipped.\u201d","Normal for some shared or external items. No action needed."],
-["\u201cCouldn't reach \u2026 just now.\u201d or \u201c\u2026 reported a problem.\u201d","A temporary problem. Priority Pulse tries again at the next check-in. Press Check now to try sooner."],
-["\u201cClaude sorting is not allowed for this app.\u201d or \u201cClaude sorting was not allowed.\u201d","Press Connect next to Claude sorting and allow it when Claude asks."],
-["\u201cClaude is busy. Sorting will continue at the next check-in.\u201d","Wait. Sorting resumes on its own."],
-["\u201cCould not send. You may need Contributor access to Priority Pulse.\u201d","Ask the app owner to share Priority Pulse with you as a Contributor."],
-["\u201cThe Claude Bridge folder is not set up in your OneDrive.\u201d","Follow the bridge set-up guide on the EPI Project Platform site (step 5)."],
-["\u201cNo answer from the bridge after 12 minutes. Its Power Automate flow may be off.\u201d","Open Power Automate and check that your Claude Bridge flow is turned on."],
-["\u201cCould not find your To Do Tasks list.\u201d","Open Microsoft To Do once so your Tasks list exists, then press Fetch now."],
-["\u201cThe Planner task was created but no one is assigned.\u201d","The teammate is probably not a member of the Team Tasks plan's team. Ask them to join it."],
-["\u201cNotifications are blocked.\u201d or \u201cThe menu bar icon is blocked.\u201d","Press Manage permissions in Check-in settings and allow them."],
-["\u201cCould not ask just now. Try again with the window in front.\u201d","Click the Priority Pulse window to bring it to the front, then try again."],
-["\u201cInstall is not offered in this view.\u201d","Open the link in the Claude desktop app on Mac or Windows (step 3)."]
-];
-const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("rows").innerHTML=R.map(([m,d])=>`<tr><td>${esc(m)}</td><td>${esc(d)}</td></tr>`).join("");
-}
-</script>
 </body>
 </html>
