@@ -62,6 +62,10 @@ footer a{color:#fff !important}
 @media(max-width:700px){header .w{grid-template-columns:minmax(0,1fr)}.pulse{max-width:420px;margin:0 auto}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800;color:var(--red)}.stack td:empty{display:none}tr:nth-child(even) td{background:none}}
 a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.shots{display:grid;margin-top:20px!important;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-top:8px}
+.shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(92,15,28,.12)}
+.shots figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.shots .narrow{max-width:300px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -97,10 +101,20 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 </header>
 
 <nav aria-label="Sections"><div class="scroll">
- <a href="#before">Before you start</a><a href="#connect">1 Connect</a><a href="#link">2 Link</a><a href="#install">3 Install</a><a href="#checkins">4 Check-ins</a><a href="#bridge">5 Bridge</a><a href="#meetings">Meetings</a><a href="#help">Troubleshooting</a>
+ <a href="#looks">What it looks like</a><a href="#before">Before you start</a><a href="#connect">1 Connect</a><a href="#link">2 Link</a><a href="#install">3 Install</a><a href="#checkins">4 Check-ins</a><a href="#bridge">5 Bridge</a><a href="#meetings">Meetings</a><a href="#help">Troubleshooting</a>
 </div></nav>
 
 <main>
+<section class="band alt" id="looks"><div class="w">
+ <h2>What Priority Pulse looks like</h2>
+ <p>Your board sorts every item by timing (rows) and weight (columns). In a wide window you see the whole grid. In a narrow window or on a phone, the same board stacks into one column.</p>
+ <p class="note">These screenshots show sample items made up for illustration. Your board shows your own email, chats, meetings and tasks.</p>
+ <div class="shots">
+  <figure><img src="img/board-wide.png" width="2560" height="1800" alt="Priority Pulse in a wide window: check-in times at the top, counts of immediate, urgent and when-time items, source filters, and a grid of item cards sorted by timing and weight" loading="lazy"><figcaption>Wide window, about 1280 pixels across</figcaption></figure>
+  <figure class="narrow"><img src="img/board-narrow.png" width="780" height="3000" alt="Priority Pulse in a narrow window: the same board stacked in one column, with immediate items first" loading="lazy"><figcaption>Narrow window or phone, about 390 pixels across</figcaption></figure>
+ </div>
+</div></section>
+
 <section class="band" id="before"><div class="w">
  <h2>Check these three things first</h2>
  <div class="need">
