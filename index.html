@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priority Pulse installation guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--red:#A42035;--mus:#ffc273;
+--bg:light-dark(#ffffff,#1c1012);--ink:light-dark(#2a1a1d,#f6ece3);
+--soft:light-dark(#FBEED6,#2b1a1d);--line:light-dark(#e7c9ce,#4a2a30);--mute:light-dark(#5e5a5b,#c9bfc0);
+--hero:light-dark(#A42035,#5c0f1c);--card:light-dark(#ffffff,#241518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:1040px;margin:0 auto}
+a{color:var(--red);font-weight:700}
+:root[data-theme=dark] a{color:var(--mus)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:var(--mus)}}
+header{background:var(--hero);color:#fff}
+header .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+header p{color:#fbeed6;font-size:17.5px;max-width:34em}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:900}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px;font-weight:900}
+h3{font-size:19px;margin:0 0 6px;font-weight:800}
+.tag{display:inline-block;background:var(--mus);color:#3a1a00;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:14px}
+.pulse{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--soft);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1040px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 12px;border-radius:10px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--line)}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:10px}
+.need div{background:var(--soft);border-radius:16px;padding:18px}
+.need b{display:block;font-size:17px;margin-bottom:4px}
+section.alt{background:var(--soft)}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.num{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:24px;display:grid;place-items:center}
+.opt .num{background:var(--mus);color:#3a1a00}
+ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+.note{border-left:4px solid var(--mus);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0 0;max-width:46em}
+.key{background:var(--red);color:#fff;padding:14px 18px;border-radius:14px;font-weight:700;margin:14px 0 0;max-width:46em}
+.key a{color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,4vw,40px)}
+p,li{max-width:46em}
+b.ui{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-weight:800;white-space:nowrap}
+section.alt b.ui{background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--red);color:#fff;font-weight:800}
+td:first-child{font-weight:700;width:46%}
+tr:nth-child(even) td{background:var(--soft)}
+footer{background:var(--hero);color:#fbeed6;font-size:15px}
+footer a{color:#fff !important}
+@media(max-width:700px){header .w{grid-template-columns:minmax(0,1fr)}.pulse{max-width:420px;margin:0 auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800;color:var(--red)}.stack td:empty{display:none}tr:nth-child(even) td{background:none}}
+a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="w">
+  <div>
+   <span class="tag">For the EPI team · about 10 minutes</span>
+   <h1>Install Priority Pulse</h1>
+   <p>This guide is for team members of the Entrepreneurial Planning Institute (the EPI). You need a Claude account in the EPI organisation and the link to Priority Pulse that the app owner shared with you.</p>
+   <p>Priority Pulse uses <strong>your own</strong> Claude connectors, so each person links their own accounts. It only reads your items. It changes something only when you add an item, send a request, or press <strong>Tick off everywhere</strong>.</p>
+  </div>
+  <svg class="pulse" viewBox="0 0 420 300" role="img" aria-label="Five set-up steps along a heartbeat line: connect, link, install, check-ins, bridge">
+   <rect x="10" y="20" width="400" height="260" rx="28" fill="#FBEED6"/>
+   <rect x="10" y="20" width="400" height="56" rx="28" fill="#ffc273"/>
+   <rect x="10" y="50" width="400" height="26" fill="#ffc273"/>
+   <circle cx="44" cy="48" r="8" fill="#A42035"/><circle cx="68" cy="48" r="8" fill="#fff"/><circle cx="92" cy="48" r="8" fill="#fff"/>
+   <text x="120" y="55" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#5c0f1c">Priority Pulse</text>
+   <polyline points="30,190 80,190 98,150 116,226 134,120 152,190 380,190" fill="none" stroke="#e7c9ce" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+   <polyline points="30,190 80,190 98,150 116,226 134,120 152,190 380,190" fill="none" stroke="#A42035" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   <g font-family="Nunito,sans-serif" font-weight="900" font-size="18" text-anchor="middle">
+    <circle cx="190" cy="190" r="17" fill="#A42035"/><text x="190" y="196" fill="#fff">1</text>
+    <circle cx="236" cy="190" r="17" fill="#A42035"/><text x="236" y="196" fill="#fff">2</text>
+    <circle cx="282" cy="190" r="17" fill="#A42035"/><text x="282" y="196" fill="#fff">3</text>
+    <circle cx="328" cy="190" r="17" fill="#A42035"/><text x="328" y="196" fill="#fff">4</text>
+    <circle cx="374" cy="190" r="17" fill="#ffc273" stroke="#A42035" stroke-width="2" stroke-dasharray="4 3"/><text x="374" y="196" fill="#5c0f1c">5</text>
+   </g>
+   <g font-family="Nunito,sans-serif" font-weight="700" font-size="12.5" fill="#5c0f1c" text-anchor="middle">
+    <text x="190" y="232">Connect</text><text x="236" y="252">Link</text><text x="282" y="232">Install</text><text x="328" y="252">Check-ins</text><text x="374" y="232">Bridge</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#before">Before you start</a><a href="#connect">1 Connect</a><a href="#link">2 Link</a><a href="#install">3 Install</a><a href="#checkins">4 Check-ins</a><a href="#bridge">5 Bridge</a><a href="#meetings">Meetings</a><a href="#help">Troubleshooting</a>
+</div></nav>
+
+<main>
+<section class="band" id="before"><div class="w">
+ <h2>Check these three things first</h2>
+ <div class="need">
+  <div><b>Contributor access</b>You need it to send requests to teammates. If you only have view access, ask the app owner to share Priority Pulse with you as a Contributor.</div>
+  <div><b>Team Tasks plan membership</b>Everyone who sends or receives team requests must be a member of the Team Tasks plan's team in Microsoft Teams, because requests become Planner tasks in that plan.</div>
+  <div><b>Claude desktop app</b>Install it on your Mac or Windows computer if you want pop-ups and a menu bar or tray icon. This is recommended.</div>
+ </div>
+</div></section>
+
+<section class="band alt" id="connect"><div class="w step">
+ <div class="num">1</div>
+ <div><h2>Connect your accounts in Claude</h2>
+ <ol>
+  <li>In Claude, go to <b class="ui">Settings</b>, then <b class="ui">Connectors</b>.</li>
+  <li>Connect <strong>Microsoft 365</strong> and sign in with your EPI work account. This covers Outlook email, Teams chats and Teams meetings.</li>
+  <li>Connect <strong>monday.com</strong> and sign in.</li>
+  <li>Connect <strong>Google Drive</strong> if you use Google Meet. Priority Pulse reads Gemini notes and transcripts from it.</li>
+ </ol></div>
+</div></section>
+
+<section class="band" id="link"><div class="w step">
+ <div class="num">2</div>
+ <div><h2>Open Priority Pulse and link your accounts</h2>
+ <ol>
+  <li>Open the Priority Pulse link the app owner shared with you. Always open it inside Claude, because the app cannot reach your accounts anywhere else.</li>
+  <li>The <strong>Welcome to Priority Pulse</strong> window opens. Press <b class="ui">Connect</b> next to <strong>Microsoft 365</strong>, <strong>monday.com</strong> and <strong>Meetings</strong>.</li>
+  <li>The first time, Claude asks you to allow each connector for this app. Choose to allow it.</li>
+  <li>Press <b class="ui">Connect</b> next to <strong>Claude sorting</strong>, and allow it when Claude asks. Claude then sorts each item by timing (immediate, urgent, when-time) and weight (critical, important, responsible). Without it, labels are only estimated from dates and flags.</li>
+  <li>When the meter shows <strong>3 of 3 linked</strong>, press <b class="ui">Next</b>.</li>
+ </ol>
+ <p class="note">If you skip this now, you can link accounts any time under <b class="ui">Check-in settings</b>. To see the welcome window again, press <strong>Show the welcome and setup steps again</strong> there.</p></div>
+</div></section>
+
+<section class="band alt" id="install"><div class="w step">
+ <div class="num">3</div>
+ <div><h2>Install it as a desktop app</h2>
+ <p>Pop-ups only happen while Priority Pulse is open, so it works best as a desktop app that sits in your menu bar (Mac) or tray (Windows).</p>
+ <ol>
+  <li>Open the Priority Pulse link in the <strong>Claude desktop app</strong>.</li>
+  <li>Press <b class="ui">Install as desktop app</b>. You see "Installing. Open Priority Pulse from your apps."</li>
+  <li>Open Priority Pulse from your apps.</li>
+  <li>Go to <b class="ui">Check-in settings</b>, then <strong>Desktop pop-ups and menu bar</strong>.</li>
+  <li>Press <b class="ui">Give permission for pop-up notifications</b>, and allow notifications and the menu bar icon when your computer asks.</li>
+  <li>Turn on <strong>Pop-up notifications</strong> and <strong>Menu bar icon</strong>. Turn off <strong>Narrow window</strong> if you prefer a wide window.</li>
+ </ol>
+ <p class="note">On a phone you can open Priority Pulse in the Claude app to check your board, but it cannot pop up in the background.</p></div>
+</div></section>
+
+<section class="band" id="checkins"><div class="w step">
+ <div class="num">4</div>
+ <div><h2>Set your check-in times</h2>
+ <ol>
+  <li>Go to <b class="ui">Check-in settings</b>.</li>
+  <li>Set <strong>First pop-up of the day</strong> and <strong>Last pop-up (end of day)</strong>. The defaults are 08:00 and 16:30. Leave at least two hours between them.</li>
+  <li>Choose how often to pop up in between: every 1, 2 or 3 hours.</li>
+  <li>Choose your <strong>work days</strong>. Keep at least one.</li>
+  <li>Leave <strong>Pop up more often when urgent requests arrive</strong> on, and choose 30 minutes, 45 minutes or 1 hour. When a teammate sends something urgent, Priority Pulse checks in at that rhythm until it is dealt with.</li>
+ </ol>
+ <p class="note">You always get at least three check-ins a day: start of day, midday and end of day.</p></div>
+</div></section>
+
+<section class="band alt opt" id="bridge"><div class="w step">
+ <div class="num">5</div>
+ <div><h2>Optional: set up the Planner and To Do bridge</h2>
+ <p>The bridge lets Priority Pulse read your Planner tasks and your To Do Tasks list, add your own items to To Do, and tick tasks off in Planner and To Do. Without it, the rest of the app still works.</p>
+ <p class="key">The bridge needs a Claude Bridge folder in your OneDrive and its Power Automate flow. Follow the bridge set-up guide on the EPI Project Platform site to create these.</p>
+ <p>When the bridge is set up:</p>
+ <ol>
+  <li>Go to <b class="ui">Check-in settings</b> and find <strong>Planner and To Do bridge</strong>.</li>
+  <li>Press <b class="ui">Turn on</b>. Results usually arrive within one to five minutes.</li>
+  <li>To see team requests in your To Do, open Microsoft To Do, go to <b class="ui">Settings</b>, then <b class="ui">Connected apps</b>, and switch on <strong>Planner</strong>. Planner tasks then show under <strong>Assigned to me</strong>.</li>
+ </ol>
+ <p>After that, Priority Pulse fetches from the bridge automatically 15 minutes before each scheduled pop-up.</p>
+ <p class="note">The <strong>Team Tasks plan</strong> link is set once for the whole team by the app owner. If you see "Set the Team Tasks plan in Check-in settings so requests also reach their To Do", ask the app owner to add it.</p></div>
+</div></section>
+
+<section class="band" id="meetings"><div class="w two">
+ <div><h2>Meetings are read from transcripts, not recordings</h2>
+ <p>Priority Pulse finds your action items from the last week of meetings:</p>
+ <ul>
+  <li><strong>Teams meetings</strong> must have a transcript. Turn on transcription in the meeting. Meetings without a transcript are skipped.</li>
+  <li><strong>Google Meet</strong> meetings need Gemini notes or a transcript saved in your Google Drive.</li>
+ </ul>
+ <p>You can also upload a transcript or document yourself on the <b class="ui">Upload</b> tab (Word, text, VTT or SRT), or paste its text, and press <b class="ui">Find my tasks</b>.</p></div>
+ <div><h2>Keep team requests work-related</h2>
+ <p>Everyone who uses Priority Pulse can see team requests, and everyone in the Team Tasks plan can see the Planner task. Keep requests short and work-related, and keep private matters for email or Teams.</p></div>
+</div></section>
+
+<section class="band alt" id="help"><div class="w">
+ <h2>Troubleshooting: match the message you see</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Message you see</th><th>What to do</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="w">
+ Priority Pulse is built and maintained by the Entrepreneurial Planning Institute (the EPI), <a href="https://the-epi.org">the-epi.org</a>. For access or help, contact the app owner.
+</div></footer>
+
+<script>
+{
+const R=[
+["\u201cOpen Priority Pulse inside Claude to link \u2026\u201d or \u201cOpen Priority Pulse inside Claude first.\u201d","You opened the app outside Claude. Open the shared link inside Claude or the Claude desktop app."],
+["\u201c\u2026 isn't connected. Add it in claude.ai Settings, Connectors, then press Connect.\u201d","Connect that account in Settings, Connectors (step 1), then press Connect in Priority Pulse."],
+["\u201c\u2026 needs you to sign in again. Reconnect it in claude.ai Settings, Connectors.\u201d","Your sign-in expired. Reconnect the connector in Settings, Connectors."],
+["\u201c\u2026 is not allowed for this app yet. Press Connect and allow it.\u201d","Press Connect and choose to allow it when Claude asks."],
+["\u201cYou have more than one \u2026 connector. Choose one when Claude asks.\u201d","Pick your EPI work connector when Claude asks."],
+["\u201c\u2026 is unavailable for your account.\u201d","Your organisation's settings block this connector. Ask the EPI Claude administrator."],
+["\u201c\u2026 did not allow access to some items. They are skipped.\u201d","Normal for some shared or external items. No action needed."],
+["\u201cCouldn't reach \u2026 just now.\u201d or \u201c\u2026 reported a problem.\u201d","A temporary problem. Priority Pulse tries again at the next check-in. Press Check now to try sooner."],
+["\u201cClaude sorting is not allowed for this app.\u201d or \u201cClaude sorting was not allowed.\u201d","Press Connect next to Claude sorting and allow it when Claude asks."],
+["\u201cClaude is busy. Sorting will continue at the next check-in.\u201d","Wait. Sorting resumes on its own."],
+["\u201cCould not send. You may need Contributor access to Priority Pulse.\u201d","Ask the app owner to share Priority Pulse with you as a Contributor."],
+["\u201cThe Claude Bridge folder is not set up in your OneDrive.\u201d","Follow the bridge set-up guide on the EPI Project Platform site (step 5)."],
+["\u201cNo answer from the bridge after 12 minutes. Its Power Automate flow may be off.\u201d","Open Power Automate and check that your Claude Bridge flow is turned on."],
+["\u201cCould not find your To Do Tasks list.\u201d","Open Microsoft To Do once so your Tasks list exists, then press Fetch now."],
+["\u201cThe Planner task was created but no one is assigned.\u201d","The teammate is probably not a member of the Team Tasks plan's team. Ask them to join it."],
+["\u201cNotifications are blocked.\u201d or \u201cThe menu bar icon is blocked.\u201d","Press Manage permissions in Check-in settings and allow them."],
+["\u201cCould not ask just now. Try again with the window in front.\u201d","Click the Priority Pulse window to bring it to the front, then try again."],
+["\u201cInstall is not offered in this view.\u201d","Open the link in the Claude desktop app on Mac or Windows (step 3)."]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("rows").innerHTML=R.map(([m,d])=>`<tr><td>${esc(m)}</td><td>${esc(d)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
