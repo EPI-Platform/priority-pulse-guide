@@ -32,7 +32,7 @@ h3{font-size:19px;margin:0 0 6px;font-weight:800}
 .pulse{width:100%;height:auto;display:block}
 nav{position:sticky;top:0;z-index:5;background:var(--soft);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:6px;max-width:1040px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
-nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 12px;border-radius:10px;font-size:15px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 8px;border-radius:10px;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--line)}
 @media(max-width:900px){nav{position:static}}
 .scroll{overflow-x:auto}
@@ -65,6 +65,8 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 .shots{display:grid;margin-top:20px!important;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-top:8px}
 .shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(92,15,28,.12)}
 .shots figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+.result{margin:20px 0 0}.result img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.result figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}.gap{margin-top:32px}.where td:first-child{width:26%}
+@media(max-width:600px){b.ui{white-space:normal}.where td:first-child{width:auto}}
 @media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.shots .narrow{max-width:300px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -101,7 +103,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 </header>
 
 <nav aria-label="Sections"><div class="scroll">
- <a href="#looks">What it looks like</a><a href="#before">Before you start</a><a href="#connect">1 Connect</a><a href="#link">2 Link</a><a href="#install">3 Install</a><a href="#checkins">4 Check-ins</a><a href="#bridge">5 Bridge</a><a href="#meetings">Meetings</a><a href="#help">Troubleshooting</a>
+ <a href="#looks">What it looks like</a><a href="#before">Before you start</a><a href="#connect">1 Connect</a><a href="#link">2 Link</a><a href="#install">3 Install</a><a href="#checkins">4 Check-ins</a><a href="#bridge">5 Bridge</a><a href="#search">Search</a><a href="#meetings">Meetings</a><a href="#help">Troubleshooting</a>
 </div></nav>
 
 <main>
@@ -191,7 +193,38 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  <p class="note">The <strong>Team Tasks plan</strong> link is set once for the whole team by the app owner. If you see "Set the Team Tasks plan in Check-in settings so requests also reach their To Do", ask the app owner to add it.</p></div>
 </div></section>
 
-<section class="band" id="meetings"><div class="w two">
+<section class="band" id="search"><div class="w">
+ <h2>Find an item with search</h2>
+ <p class="key" id="search-soon">Coming soon: search is being tested and is not in the team's Priority Pulse yet.</p>
+ <p>The search box sits above your board on the <b class="ui">Priority board</b> tab.</p>
+ <ol>
+  <li>Type a word. Results replace your board as you type, with your word highlighted. With several words, an item must match all of them. Capital letters and accents make no difference.</li>
+  <li>Look under <strong>On your board</strong> for open items, most pressing first. The usual buttons, such as <b class="ui">Done</b>, work here too.</li>
+  <li>Look under <strong>Set aside or done</strong> for items Claude set aside and items you marked done that are still loaded. Press <b class="ui">Put back on my board</b> to reopen one.</li>
+  <li>Not there? Press <b class="ui">Search my accounts</b>, or the Enter key, to look further back in Outlook, Teams and monday.com.</li>
+  <li>Under <strong>Found in your accounts</strong>, press <b class="ui">Open</b> to see the original, or <b class="ui">Add to my board</b> to keep it on your board. Adding it sends nothing to To Do.</li>
+  <li>Press <b class="ui">Clear</b> to return to your board.</li>
+ </ol>
+ <figure class="result"><picture><source media="(max-width:700px)" srcset="img/search-results-narrow.png" width="780" height="2543"><img src="img/search-results.png" width="2000" height="2409" alt="Search results for the word venue, with a count for each source and three groups of cards: On your board, Set aside or done, and Found in your accounts" loading="lazy"></picture><figcaption>Search results, shown with sample items</figcaption></figure>
+
+ <h3 class="gap">Where it searches</h3>
+ <p>As you type, search looks in the title, sender, board or meeting name, who assigned it, the text preview and Claude's view of each loaded item. <b class="ui">Search my accounts</b> then looks further back in three of the sources.</p>
+ <div class="scroll"><table class="stack where">
+  <thead><tr><th>Source</th><th>As you type</th><th>Search my accounts</th></tr></thead>
+  <tbody>
+<tr><td>Outlook email</td><td>Your newest inbox mail and flagged mail</td><td>Your whole mailbox, including sent mail. Up to 25 emails.</td></tr>
+<tr><td>Teams</td><td>Messages from the last two days</td><td>Older messages in your chats and channels. Up to 25 messages.</td></tr>
+<tr><td>monday.com</td><td>Open items assigned to you</td><td>Items on the boards you can see. Up to 20 items.</td></tr>
+<tr><td>Planner and To Do</td><td>Tasks the bridge has already fetched</td><td>Not searched</td></tr>
+<tr><td>Meetings</td><td>Your action items from the last week</td><td>Not searched</td></tr>
+<tr><td>Team requests and your own items</td><td>Open ones</td><td>Not searched</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">If a source has more matches than the limit, add another word to narrow them down. Sources you switched off in <b class="ui">Check-in settings</b> are not searched.</p>
+ <p class="note"><b class="ui">Put back on my board</b> reopens an item in Priority Pulse only. A task you ticked off in monday.com, Planner or To Do stays complete there. Your own items and team requests can't be put back once you mark them done.</p>
+</div></section>
+
+<section class="band alt" id="meetings"><div class="w two">
  <div><h2>Meetings are read from transcripts, not recordings</h2>
  <p>Priority Pulse finds your action items from the last week of meetings:</p>
  <ul>
@@ -203,7 +236,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  <p>Everyone who uses Priority Pulse can see team requests, and everyone in the Team Tasks plan can see the Planner task. Keep requests short and work-related, and keep private matters for email or Teams.</p></div>
 </div></section>
 
-<section class="band alt" id="help"><div class="w">
+<section class="band" id="help"><div class="w">
  <h2>Troubleshooting: match the message you see</h2>
  <div class="scroll"><table class="stack">
   <thead><tr><th>Message you see</th><th>What to do</th></tr></thead>
@@ -216,6 +249,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <tr><td>“… is unavailable for your account.”</td><td>Your organisation&#x27;s settings block this connector. Ask the EPI Claude administrator.</td></tr>
 <tr><td>“… did not allow access to some items. They are skipped.”</td><td>Normal for some shared or external items. No action needed.</td></tr>
 <tr><td>“Couldn&#x27;t reach … just now.” or “… reported a problem.”</td><td>A temporary problem. Priority Pulse tries again at the next check-in. Press Check now to try sooner.</td></tr>
+<tr><td>“Couldn&#x27;t reach … just now. Press Search again to retry.”</td><td>One account did not answer your search. The other results still show. Press Search again.</td></tr>
 <tr><td>“Claude sorting is not allowed for this app.” or “Claude sorting was not allowed.”</td><td>Press Connect next to Claude sorting and allow it when Claude asks.</td></tr>
 <tr><td>“Claude is busy. Sorting will continue at the next check-in.”</td><td>Wait. Sorting resumes on its own.</td></tr>
 <tr><td>“Could not send. You may need Contributor access to Priority Pulse.”</td><td>Ask the app owner to share Priority Pulse with you as a Contributor.</td></tr>
