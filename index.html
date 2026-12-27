@@ -120,7 +120,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <section class="band" id="before"><div class="w">
  <h2>Check these three things first</h2>
  <div class="need">
-  <div><b>Contributor access</b>You need it to send requests to teammates. If you only have view access, ask the app owner to share Priority Pulse with you as a Contributor.</div>
+  <div><b>Contributor access</b>You need it to send requests to teammates, and so that a teammate's list is cleared when you mark their request done. If you only have view access, ask the app owner to share Priority Pulse with you as a Contributor.</div>
   <div><b>Team Tasks plan membership</b>Everyone who sends or receives team requests must be a member of the Team Tasks plan's team in Microsoft Teams, because requests become Planner tasks in that plan.</div>
   <div><b>Claude desktop app</b>Install it on your Mac or Windows computer if you want pop-ups and a menu bar or tray icon. This is recommended.</div>
  </div>
@@ -173,9 +173,9 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
   <li>Set <strong>First pop-up of the day</strong> and <strong>Last pop-up (end of day)</strong>. The defaults are 08:00 and 16:30. Leave at least two hours between them.</li>
   <li>Choose how often to pop up in between: every 1, 2 or 3 hours.</li>
   <li>Choose your <strong>work days</strong>. Keep at least one.</li>
-  <li>Leave <strong>Pop up more often when urgent requests arrive</strong> on, and choose 30 minutes, 45 minutes or 1 hour. When a teammate sends something urgent, Priority Pulse checks in at that rhythm until it is dealt with.</li>
+  <li>Leave <strong>Pop up more often when urgent requests arrive</strong> on, and choose 30 minutes, 45 minutes or 1 hour. When a teammate sends something urgent, Priority Pulse checks in at that rhythm during your check-in hours until it is dealt with. A request that arrives outside those hours shows on your board and in your next check-in.</li>
  </ol>
- <p class="note">You always get at least three check-ins a day: start of day, midday and end of day.</p></div>
+ <p class="note">You always get at least three check-ins a day: start of day, midday and end of day. If your computer was asleep at a check-in time, the latest one you missed that day pops up when it wakes.</p></div>
 </div></section>
 
 <section class="band alt opt" id="bridge"><div class="w step">
@@ -195,8 +195,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 
 <section class="band" id="search"><div class="w">
  <h2>Find an item with search</h2>
- <p class="key" id="search-soon">Coming soon: search is being tested and is not in the team's Priority Pulse yet.</p>
- <p>The search box sits above your board on the <b class="ui">Priority board</b> tab.</p>
+ <p>The search box sits above your board on the <b class="ui">Priority board</b> tab. If you don't see it, reload Priority Pulse once.</p>
  <ol>
   <li>Type a word. Results replace your board as you type, with your word highlighted. With several words, an item must match all of them. Capital letters and accents make no difference.</li>
   <li>Look under <strong>On your board</strong> for open items, most pressing first. The usual buttons, such as <b class="ui">Done</b>, work here too.</li>
@@ -212,16 +211,17 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  <div class="scroll"><table class="stack where">
   <thead><tr><th>Source</th><th>As you type</th><th>Search my accounts</th></tr></thead>
   <tbody>
-<tr><td>Outlook email</td><td>Your newest inbox mail and flagged mail</td><td>Your whole mailbox, including sent mail. Up to 25 emails.</td></tr>
-<tr><td>Teams</td><td>Messages from the last two days</td><td>Older messages in your chats and channels. Up to 25 messages.</td></tr>
+<tr><td>Outlook email</td><td>Your newest inbox mail, flagged mail and open items loaded earlier</td><td>Your whole mailbox, including sent mail. Up to 25 emails.</td></tr>
+<tr><td>Teams</td><td>Messages from the last two days and open items loaded earlier</td><td>Older messages in your chats and channels. Up to 25 messages.</td></tr>
 <tr><td>monday.com</td><td>Open items assigned to you</td><td>Items on the boards you can see. Up to 20 items.</td></tr>
 <tr><td>Planner and To Do</td><td>Tasks the bridge has already fetched</td><td>Not searched</td></tr>
-<tr><td>Meetings</td><td>Your action items from the last week</td><td>Not searched</td></tr>
+<tr><td>Meetings</td><td>Your action items from the last week, and open ones for up to 60 days</td><td>Not searched</td></tr>
 <tr><td>Team requests and your own items</td><td>Open ones</td><td>Not searched</td></tr>
   </tbody>
  </table></div>
  <p class="note">If a source has more matches than the limit, add another word to narrow them down. Sources you switched off in <b class="ui">Check-in settings</b> are not searched.</p>
  <p class="note"><b class="ui">Put back on my board</b> reopens an item in Priority Pulse only. A task you ticked off in monday.com, Planner or To Do stays complete there. Your own items and team requests can't be put back once you mark them done.</p>
+ <p class="note">When you mark a team request done, its copy in Planner is hidden in Priority Pulse but stays open in Planner. Tick it off in Planner too.</p>
 </div></section>
 
 <section class="band alt" id="meetings"><div class="w two">
@@ -233,7 +233,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  </ul>
  <p>You can also upload a transcript or document yourself on the <b class="ui">Upload</b> tab (Word, text, VTT or SRT), or paste its text, and press <b class="ui">Find my tasks</b>.</p></div>
  <div><h2>Keep team requests work-related</h2>
- <p>Everyone who uses Priority Pulse can see team requests, and everyone in the Team Tasks plan can see the Planner task. Keep requests short and work-related, and keep private matters for email or Teams.</p></div>
+ <p>Everyone who uses Priority Pulse can see team requests, but other team members cannot send, change or delete a request in your name. The app owner can correct them. Everyone in the Team Tasks plan can see the Planner task. Keep requests short and work-related, and keep private matters for email or Teams.</p></div>
 </div></section>
 
 <section class="band" id="help"><div class="w">
@@ -252,9 +252,13 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <tr><td>“Couldn&#x27;t reach … just now. Press Search again to retry.”</td><td>One account did not answer your search. The other results still show. Press Search again.</td></tr>
 <tr><td>“Claude sorting is not allowed for this app.” or “Claude sorting was not allowed.”</td><td>Press Connect next to Claude sorting and allow it when Claude asks.</td></tr>
 <tr><td>“Claude is busy. Sorting will continue at the next check-in.”</td><td>Wait. Sorting resumes on its own.</td></tr>
-<tr><td>“Could not send. You may need Contributor access to Priority Pulse.”</td><td>Ask the app owner to share Priority Pulse with you as a Contributor.</td></tr>
+<tr><td>“You have view only access to Priority Pulse, so you cannot send requests.”</td><td>Ask the app owner to share Priority Pulse with you as a Contributor.</td></tr>
+<tr><td>“Could not confirm that it was sent.”</td><td>Check your internet connection and press Send again. The request will not arrive twice.</td></tr>
+<tr><td>“Team requests are not arriving just now.”</td><td>Priority Pulse keeps trying on its own. If it stays, check your internet connection and reload the app.</td></tr>
+<tr><td>“Request is on …&#x27;s board, but no Planner task was created.”</td><td>The request arrived. If it must also be in Planner, add the task in the Team Tasks plan yourself.</td></tr>
 <tr><td>“The Claude Bridge folder is not set up in your OneDrive.”</td><td>Follow the bridge set-up guide on the EPI Project Platform site (step 5).</td></tr>
-<tr><td>“No answer from the bridge after 12 minutes. Its Power Automate flow may be off.”</td><td>Open Power Automate and check that your Claude Bridge flow is turned on.</td></tr>
+<tr><td>“No answer from the bridge after 12 minutes. Its Power Automate flow may be off.”</td><td>Open Power Automate and check that your Claude Bridge flow is turned on. Priority Pulse keeps checking for a day, so nothing is lost if you turn it on now.</td></tr>
+<tr><td>“not in To Do yet” on one of your own items</td><td>Press Try To Do again on the card. If it says there was no answer, look in To Do first, so the task is not added twice.</td></tr>
 <tr><td>“Could not find your To Do Tasks list.”</td><td>Open Microsoft To Do once so your Tasks list exists, then press Fetch now.</td></tr>
 <tr><td>“The Planner task was created but no one is assigned.”</td><td>The teammate is probably not a member of the Team Tasks plan&#x27;s team. Ask them to join it.</td></tr>
 <tr><td>“Notifications are blocked.” or “The menu bar icon is blocked.”</td><td>Press Manage permissions in Check-in settings and allow them.</td></tr>
