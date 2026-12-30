@@ -75,9 +75,9 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <header class="band">
  <div class="w">
   <div>
-   <span class="tag">For the EPI team · about 10 minutes</span>
+   <span class="tag">For the EPI team · 10 to 20 minutes</span>
    <h1>Install Priority Pulse</h1>
-   <p>This guide is for team members of the Entrepreneurial Planning Institute (the EPI). You need a Claude account in the EPI organisation and the link to Priority Pulse that the app owner shared with you.</p>
+   <p>This guide is for team members of the Entrepreneurial Planning Institute (the EPI). You need a Claude account in the EPI organisation and the link to Priority Pulse that the app owner (the EPI's info@ account) shared with you.</p>
    <p>Priority Pulse uses <strong>your own</strong> Claude connectors, so each person links their own accounts. It only reads your items. It changes something only when you add an item, send a request, or press <strong>Tick off everywhere</strong>.</p>
   </div>
   <svg class="pulse" viewBox="0 0 420 300" role="img" aria-label="Five set-up steps along a heartbeat line: connect, link, install, check-ins, bridge">
@@ -121,7 +121,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  <h2>Check these three things first</h2>
  <div class="need">
   <div><b>Contributor access</b>You need it to send requests to teammates, and so that a teammate's list is cleared when you mark their request done. If you only have view access, ask the app owner to share Priority Pulse with you as a Contributor.</div>
-  <div><b>Team Tasks plan membership</b>Everyone who sends or receives team requests must be a member of the Team Tasks plan's team in Microsoft Teams, because requests become Planner tasks in that plan.</div>
+  <div><b>Team Tasks plan membership</b>Everyone who sends or receives team requests must be a member of the Team Tasks plan's team in Microsoft Teams, because a request also becomes a Planner task in that plan if the sender has the bridge (step 5).</div>
   <div><b>Claude desktop app</b>Install it on your Mac or Windows computer if you want pop-ups and a menu bar or tray icon. This is recommended.</div>
  </div>
 </div></section>
@@ -132,7 +132,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
  <ol>
   <li>In Claude, go to <b class="ui">Settings</b>, then <b class="ui">Connectors</b>.</li>
   <li>Connect <strong>Microsoft 365</strong> and sign in with your EPI work account. This covers Outlook email, Teams chats and Teams meetings.</li>
-  <li>Connect <strong>monday.com</strong> and sign in.</li>
+  <li>Connect <strong>monday.com</strong> and sign in with your own monday.com account. Priority Pulse shows the items of the person who is signed in.</li>
   <li>Connect <strong>Google Drive</strong> if you use Google Meet. Priority Pulse reads Gemini notes and transcripts from it.</li>
  </ol></div>
 </div></section>
@@ -181,15 +181,21 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <section class="band alt opt" id="bridge"><div class="w step">
  <div class="num">5</div>
  <div><h2>Optional: set up the Planner and To Do bridge</h2>
- <p>The bridge lets Priority Pulse read your Planner tasks and your To Do Tasks list, add your own items to To Do, and tick tasks off in Planner and To Do. Without it, the rest of the app still works.</p>
- <p class="key">The bridge needs a Claude Bridge folder in your OneDrive and its Power Automate flow. Follow the bridge set-up guide on the EPI Project Platform site to create these.</p>
+ <p>The bridge lets Priority Pulse read your Planner tasks and your To Do Tasks list, add your own items to To Do, tick tasks off in Planner and To Do, and add a Planner task for each request you send. Without it, the rest of the app still works, and your requests still reach your teammate's board.</p>
+ <p class="key">The info@ account gives the bridge to one person at a time, so ask there first. You then get a copy of a Power Automate flow by email. Follow Section 2 of the bridge set-up guide on the EPI's internal site <strong>EPI Projects Platform</strong> (User Guide, Planner and To Do bridge). Ticking tasks off needs flow 4, sent out from 30 December 2026.</p>
  <p>When the bridge is set up:</p>
  <ol>
   <li>Go to <b class="ui">Check-in settings</b> and find <strong>Planner and To Do bridge</strong>.</li>
-  <li>Press <b class="ui">Turn on</b>. Results usually arrive within one to five minutes.</li>
+  <li>Press <b class="ui">Turn on</b>. Results usually arrive within one to five minutes, and sometimes up to ten.</li>
   <li>To see team requests in your To Do, open Microsoft To Do, go to <b class="ui">Settings</b>, then <b class="ui">Connected apps</b>, and switch on <strong>Planner</strong>. Planner tasks then show under <strong>Assigned to me</strong>.</li>
  </ol>
  <p>After that, Priority Pulse fetches from the bridge automatically 15 minutes before each scheduled pop-up.</p>
+ <p><strong>Good to know:</strong></p>
+ <ul>
+  <li>Your board shows up to 40 open tasks from your To Do list called Tasks, and up to 60 open Planner tasks. If you have more, check To Do and Planner too.</li>
+  <li>If To Do can't take an item you add, it goes to the shared <strong>Team Tasks</strong> plan, assigned to you, where the whole team can see it. The same happens with <b class="ui">+ To Do</b> and with tasks from the <b class="ui">Upload</b> tab, so keep private matters out of these.</li>
+  <li>Ticking off a Planner task marks it done for everyone assigned to it. For a task in an EPI project, follow the project's own sign-off steps instead.</li>
+ </ul>
  <p class="note">The <strong>Team Tasks plan</strong> link is set once for the whole team by the app owner. If you see "Set the Team Tasks plan in Check-in settings so requests also reach their To Do", ask the app owner to add it.</p></div>
 </div></section>
 
@@ -255,8 +261,10 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <tr><td>“You have view only access to Priority Pulse, so you cannot send requests.”</td><td>Ask the app owner to share Priority Pulse with you as a Contributor.</td></tr>
 <tr><td>“Could not confirm that it was sent.”</td><td>Check your internet connection and press Send again. The request will not arrive twice.</td></tr>
 <tr><td>“Team requests are not arriving just now.”</td><td>Priority Pulse keeps trying on its own. If it stays, check your internet connection and reload the app.</td></tr>
-<tr><td>“Request is on …&#x27;s board, but no Planner task was created.”</td><td>The request arrived. If it must also be in Planner, add the task in the Team Tasks plan yourself.</td></tr>
-<tr><td>“The Claude Bridge folder is not set up in your OneDrive.”</td><td>Follow the bridge set-up guide on the EPI Project Platform site (step 5).</td></tr>
+<tr><td>“Request is on …&#x27;s board, but no Planner task was created.”</td><td>The request arrived. You need the bridge yourself for the Planner task (step 5). If it must be in Planner, add it to the Team Tasks plan by hand.</td></tr>
+<tr><td>“The Claude Bridge folder is not set up in your OneDrive.”</td><td>You do not have the bridge yet. Ask the info@ account (step 5).</td></tr>
+<tr><td>“The bridge reported a problem.” right after you press <b class="ui">Turn on</b></td><td>You may not have the bridge yet. Ask the info@ account (step 5), and press <b class="ui">Turn off</b> until then.</td></tr>
+<tr><td>“unknown op” when you tick a task off</td><td>Your bridge is an older copy. Ask the info@ account for a new one.</td></tr>
 <tr><td>“No answer from the bridge after 12 minutes. Its Power Automate flow may be off.”</td><td>Open Power Automate and check that your Claude Bridge flow is turned on. Priority Pulse keeps checking for a day, so nothing is lost if you turn it on now.</td></tr>
 <tr><td>“not in To Do yet” on one of your own items</td><td>Press Try To Do again on the card. If it says there was no answer, look in To Do first, so the task is not added twice.</td></tr>
 <tr><td>“Could not find your To Do Tasks list.”</td><td>Open Microsoft To Do once so your Tasks list exists, then press Fetch now.</td></tr>
@@ -270,7 +278,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 </main>
 
 <footer class="band"><div class="w">
- Priority Pulse is built and maintained by the Entrepreneurial Planning Institute (the EPI), <a href="https://the-epi.org">the-epi.org</a>. For access or help, contact the app owner.
+ Priority Pulse is built and maintained by the Entrepreneurial Planning Institute (the EPI), <a href="https://the-epi.org">the-epi.org</a>. For access or help, contact the EPI's info@ account, which owns the app.
 </div></footer>
 
 </body>
