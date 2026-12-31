@@ -181,7 +181,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <section class="band alt opt" id="bridge"><div class="w step">
  <div class="num">5</div>
  <div><h2>Optional: set up the Planner and To Do bridge</h2>
- <p>The bridge lets Priority Pulse read your Planner tasks and your To Do Tasks list, add your own items to To Do, and tick tasks off in Planner and To Do. Without it, the rest of the app still works.</p>
+ <p>The bridge lets Priority Pulse read your Planner tasks and your To Do Tasks list, add your own items to To Do, and tick tasks off in Planner and To Do. If To Do refuses an item, it stays on your board, where only you see it. It goes to the shared Team Tasks plan only if you choose that on its card. Without the bridge, the rest of the app still works.</p>
  <p class="key">The bridge needs a Claude Bridge folder in your OneDrive and its Power Automate flow. Follow the bridge set-up guide on the EPI Project Platform site to create these.</p>
  <p>When the bridge is set up:</p>
  <ol>
@@ -259,6 +259,7 @@ a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 <tr><td>“The Claude Bridge folder is not set up in your OneDrive.”</td><td>Follow the bridge set-up guide on the EPI Project Platform site (step 5).</td></tr>
 <tr><td>“No answer from the bridge after 12 minutes. Its Power Automate flow may be off.”</td><td>Open Power Automate and check that your Claude Bridge flow is turned on. Priority Pulse keeps checking for a day, so nothing is lost if you turn it on now.</td></tr>
 <tr><td>“not in To Do yet” on one of your own items</td><td>Press Try To Do again on the card. If it says there was no answer, look in To Do first, so the task is not added twice.</td></tr>
+<tr><td>“To Do refused it, so it is only here” on one of your own items</td><td>Press Try To Do again on the card. If the item may be seen by the whole team, you can press Put on the shared team plan instead.</td></tr>
 <tr><td>“Could not find your To Do Tasks list.”</td><td>Open Microsoft To Do once so your Tasks list exists, then press Fetch now.</td></tr>
 <tr><td>“The Planner task was created but no one is assigned.”</td><td>The teammate is probably not a member of the Team Tasks plan&#x27;s team. Ask them to join it.</td></tr>
 <tr><td>“Notifications are blocked.” or “The menu bar icon is blocked.”</td><td>Press Manage permissions in Check-in settings and allow them.</td></tr>
